@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c1k8a66ffedk0"]
+
+[ext_resource type="Script" uid="uid://btit72c41j78h" path="res://day1/day1.gd" id="1_pymiy"]
+[ext_resource type="Script" uid="uid://jp3t22wxbdpn" path="res://day1/utilities.gd" id="2_48ukd"]
+
+[node name="Node" type="Node" unique_id=600525482]
+
+[node name="Day1" type="Node" parent="." unique_id=2118471152 node_paths=PackedStringArray("utils")]
+script = ExtResource("1_pymiy")
+utils = NodePath("../Utils")
+
+[node name="Utils" type="Node" parent="." unique_id=1471128054 node_paths=PackedStringArray("day")]
+script = ExtResource("2_48ukd")
+day = NodePath("../Day1")
