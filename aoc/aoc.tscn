@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c1k8a66ffedk0"]
+
+[ext_resource type="Script" uid="uid://btit72c41j78h" path="res://aoc/day1/day1.gd" id="2_cw2hr"]
+[ext_resource type="Script" uid="uid://bxclpfsecpyww" path="res://aoc/day2/day2.gd" id="3_7628s"]
+
+[node name="AoC" type="Node" unique_id=600525482]
+
+[node name="Day1" type="Node" parent="." unique_id=1839099181]
+script = ExtResource("2_cw2hr")
+
+[node name="Day2" type="Node" parent="." unique_id=1911887993]
+script = ExtResource("3_7628s")
