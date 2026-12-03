@@ -18,41 +18,43 @@ func _ready() -> void:
 
 
 func solve(input: Array) -> Array[int]:
-	var top_tree: Array[int] = [0, 0]
-	var right_tree: Array[int] = [0, 0]
+	var size = input.size()
 	var squares := 0
 	var rotated := 0
 	
-	for row in input.size():
-		for col in input.size():
+	for row in size:
+		for col in size:
 			if not input[row][col] == TREE:
 				continue
 										
-			top_tree = [row, col]
-			for sub_row in range(row + 1, input.size()):
-				for sub_col in range(col + 1, input.size()):
-					if not input[sub_row][sub_col] == TREE:
+			var top := Vector2i(row, col)
+			for sub_row in range(row + 1, size):
+				for sub_col in range(col + 1, size):
+					if not is_tree(input, Vector2i(sub_row, sub_col)):
 						continue
 					
-					right_tree = [sub_row, sub_col]
-					var distance = [sub_row - row, sub_col - col]
+					var right := Vector2i(sub_row, sub_col)
+					var distance := right - top
 					
 					# upright square
-					if distance[0] == distance[1]:
-						if input[top_tree[0]][right_tree[1]] == TREE and input[right_tree[0]][top_tree[1]] == TREE:
-							squares += 1
-					
-					var other_tree = [top_tree[0] + distance[1], top_tree[1] - distance[0]]
-					var another_tree = [right_tree[0] + distance[1], right_tree[1] - distance[0]]
-					
-					if is_out_of_bounds(other_tree, input.size()) or is_out_of_bounds(another_tree, input.size()):
-						continue
-					
-					if input[other_tree[0]][other_tree[1]] == TREE and input[another_tree[0]][another_tree[1]] == TREE:
-							rotated += 1
+					if (distance.x == distance.y
+							and is_tree(input, Vector2i(top.x, right.y))
+							and is_tree(input, Vector2i(right.x, top.y))):
+						squares += 1
+
+					var offset := Vector2i(distance.y, -distance.x)
+					if (not is_out_of_bounds(top + offset, size)
+							and not is_out_of_bounds(right + offset, size)
+							and is_tree(input, top + offset)
+							and is_tree(input, right + offset)):
+						rotated += 1
 			
 	return [squares, squares + rotated]
 
 
-func is_out_of_bounds(coords: Array, size: int) -> bool:
-	return coords[0] < 0 or coords[1] < 0 or coords[0] >= size or coords[1] >= size 
+func is_tree(input: Array, pos: Vector2i) -> bool:
+	return input[pos.x][pos.y] == TREE
+
+
+func is_out_of_bounds(pos: Vector2i, size: int) -> bool:
+	return pos.x < 0 or pos.y < 0 or pos.x >= size or pos.y >= size 
