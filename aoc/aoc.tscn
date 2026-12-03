@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://btit72c41j78h" path="res://aoc/day1/day1.gd" id="2_cw2hr"]
 [ext_resource type="Script" uid="uid://bxclpfsecpyww" path="res://aoc/day2/day2.gd" id="3_7628s"]
+[ext_resource type="Script" uid="uid://dm7w636mrowq8" path="res://aoc/day3/day3.gd" id="3_cw2hr"]
 
 [node name="AoC" type="Node" unique_id=600525482]
 
@@ -10,3 +11,6 @@ script = ExtResource("2_cw2hr")
 
 [node name="Day2" type="Node" parent="." unique_id=1911887993]
 script = ExtResource("3_7628s")
+
+[node name="Day3" type="Node" parent="." unique_id=2099769174]
+script = ExtResource("3_cw2hr")
