@@ -15,6 +15,11 @@ run/main_scene="uid://c1k8a66ffedk0"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[debug]
+
+settings/gdscript/max_call_stack=2047
+gdscript/warnings/integer_division=0
+
 [dotnet]
 
 project/assembly_name="advent-of-code-2026"

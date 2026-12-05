@@ -7,14 +7,14 @@ const USE_REAL_INPUT := true
 
 
 func _ready() -> void:
-	var utils := Utils.new()
-	var input = utils.get_input_lines_string(DAY, USE_REAL_INPUT)
-	var solution = solve(input)
-		
-	print("PART 1: ", solution[0])
-	print("PART 2: ", solution[1])
-	print("------------------------ DAY ", DAY, "\n")
-
+	#var utils := Utils.new()
+	#var input = utils.get_input_lines_string(DAY, USE_REAL_INPUT)
+	#var solution = solve(input)
+		#
+	#print("PART 1: ", solution[0])
+	#print("PART 2: ", solution[1])
+	#print("------------------------ DAY ", DAY, "\n")
+	pass
 
 func solve(input: Array) -> Array[int]:
 	var waypoints: Dictionary[String, int] = { "r": 6, "v": 5, "b": 4, "g": 3,  "y": 2, "o": 1 }

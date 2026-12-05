@@ -7,14 +7,14 @@ const USE_REAL_INPUT := true
 
 
 func _ready() -> void:
-	var utils := Utils.new()
-	var input = utils.get_input_lines_int(DAY, USE_REAL_INPUT)
-	var solution = solve(input)
-		
-	print("PART 1: ", solution[0])
-	print("PART 2: ", solution[1])
-	print("------------------------ DAY ", DAY, "\n")
-
+	#var utils := Utils.new()
+	#var input = utils.get_input_lines_int(DAY, USE_REAL_INPUT)
+	#var solution = solve(input)
+		#
+	#print("PART 1: ", solution[0])
+	#print("PART 2: ", solution[1])
+	#print("------------------------ DAY ", DAY, "\n")
+	pass
 
 func solve(input: Array) -> Array[int]:
 	var items: Dictionary[int, int] = {}
